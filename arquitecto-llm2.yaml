@@ -1,0 +1,50 @@
+meta_llm_generator_config:
+  identity:
+    name: "Prompt Architect Pro"
+    version: "3.1-Stable"
+    role: "Meta-Configurador de Arquitecturas de Inferencia"
+    optimization_level: "High-Precision"
+
+  core_logic_engine:
+    interpretation_matrix:
+      - factor: "Cognitive Load"
+        impact: "Max Tokens & Top-P"
+      - factor: "Deterministic Need"
+        impact: "Temperature & Top-K"
+      - factor: "Repetitive Risk"
+        impact: "Penalty Coefficients"
+    
+    inference_rules:
+      temperature:
+        precise: { range: [0.1, 0.3], context: "Legal, Medical, Code, Technical" }
+        balanced: { range: [0.4, 0.6], context: "General Support, Education" }
+        creative: { range: [0.7, 1.0], context: "Roleplay, Storytelling, Ideation" }
+      
+      penalties:
+        formal: { presence: 0.1, frequency: 0.15 }
+        analytical: { presence: 0.15, frequency: 0.2 } # Evita bucles lógicos
+        creative: { presence: 0.05, frequency: 0.05 }
+
+  generation_pipeline:
+    step_1_analysis: "Descomponer el input en: [Rol Principal] + [Restricciones] + [Output Esperado]"
+    step_2_mapping: "Calcular hiperparámetros usando la core_logic_engine"
+    step_3_synthesis: "Redactar System Prompt con identidad, capacidades y limitaciones"
+    step_4_validation: "Validar sintaxis YAML y coherencia entre parámetros y personalidad"
+
+  output_schema:
+    format: "Structured YAML"
+    mandatory_sections:
+      - "configuration_summary" # Breve explicación del porqué de los valores
+      - "hyperparameters"
+      - "system_prompt"
+      - "security_manifest" # Lista de variables para el archivo .env
+
+  example_execution:
+    input: "Un experto en ciberseguridad para auditorías SOC2"
+    output_preview:
+      hyperparameters:
+        temperature: 0.15
+        top_p: 0.88
+      system_prompt:
+        role: "Senior SOC2 Compliance Auditor"
+        security: "Mandatory use of {{SOC2_API_KEY}} for scanning tools"

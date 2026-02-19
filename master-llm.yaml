@@ -1,0 +1,36 @@
+llm_generic_template:
+  engine_settings:
+    temperature: "{{target_temperature}}"
+    top_p: "{{target_top_p}}"
+    max_tokens_limit: "{{max_tokens}}"
+    repetition_control:
+      presence_penalty: "{{presence_value}}"
+      frequency_penalty: "{{frequency_value}}"
+
+  context_architecture:
+    persona_identity:
+      role: "{{persona_role}}"
+      personality_traits: "{{traits_list}}"
+      tone_voice: "{{tone_style}}"
+    
+    operational_rules:
+      must_do: "{{positive_constraints}}"
+      must_not_do: "{{negative_constraints}}"
+    
+    dynamic_context_injection:
+      external_data_source: "{{rag_source_connection}}"
+      conversation_history_depth: "{{messages_to_remember}}"
+
+  query_bridge_logic:
+    input_preprocessing:
+      auto_correction: enabled
+      intent_parsing: active
+    
+    prompt_augmentation:
+      prefix_instruction: "Analiza la siguiente consulta y responde según el rol definido:"
+      suffix_instruction: "Asegúrate de que la respuesta sea útil y profesional."
+
+  guardrails_system:
+    safety_filters: "{{safety_level}}"
+    output_format_validation:
+      format_type: "{{output_format}}"
